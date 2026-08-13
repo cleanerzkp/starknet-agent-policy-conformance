@@ -1,0 +1,76 @@
+name: Conformance CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    name: Offline conformance and release gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SCARB_VERSION: "2.20.0"
+      SCARB_ARCHIVE_SHA256: 7ec4f7afb34f41c1e16f4e2288aa23261b67e285bb9e2f9d436462b998eba44d
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.15.0"
+          check-latest: false
+
+      - name: Install checksum-pinned Scarb
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="scarb-v${SCARB_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          url="https://github.com/software-mansion/scarb/releases/download/v${SCARB_VERSION}/${archive}"
+          destination="${RUNNER_TEMP}/${archive}"
+          curl --fail --location --proto '=https' --tlsv1.2 --retry 3 \
+            --output "${destination}" "${url}"
+          printf '%s  %s\n' "${SCARB_ARCHIVE_SHA256}" "${destination}" \
+            | sha256sum --check --strict
+          mkdir -p "${RUNNER_TEMP}/scarb"
+          tar -xzf "${destination}" -C "${RUNNER_TEMP}/scarb" --strip-components=1
+          echo "${RUNNER_TEMP}/scarb/bin" >> "${GITHUB_PATH}"
+
+      - name: Verify pinned toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          scarb --version
+          test "$(scarb --version | sed -n '1s/ .*//p')" = "scarb"
+          test "$(scarb --version | sed -n '1s/scarb \([^ ]*\).*/\1/p')" = "${SCARB_VERSION}"
+
+      - name: Check generated corpus drift
+        run: npm run check:generated
+
+      - name: Run Node conformance checks
+        run: npm test
+
+      - name: Check Cairo formatting
+        run: scarb --offline fmt --check
+
+      - name: Build Cairo package
+        run: scarb --offline build
+
+      - name: Lint Cairo tests
+        run: scarb --offline lint --test
+
+      - name: Run Cairo conformance tests
+        run: scarb --offline test
+
+      - name: Check publication boundaries and secret-safe release gates
+        run: npm run check:release

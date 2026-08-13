@@ -1,0 +1,16 @@
+*
+!src/
+!src/**
+!.github/
+!.github/workflows/
+!.github/workflows/ci.yml
+!fixtures/
+!fixtures/**
+!scripts/
+!scripts/**
+!package.json
+!README.md
+!LICENSE
+!SECURITY.md
+!SPEC.md
+!THREAT_MODEL.md

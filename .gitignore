@@ -1,0 +1,10 @@
+target/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*keystore*
+*wallet*
+GRANT_APPLICATION_DRAFT.md

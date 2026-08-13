@@ -1,0 +1,28 @@
+{
+  "name": "starknet-agent-policy-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    ".github/workflows/ci.yml",
+    "fixtures/",
+    "scripts/",
+    "src/",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "SPEC.md",
+    "THREAT_MODEL.md",
+    "Scarb.lock",
+    "Scarb.toml"
+  ],
+  "scripts": {
+    "check:generated": "node --test scripts/generated.test.mjs",
+    "check:release": "node --test scripts/package.test.mjs scripts/release.test.mjs scripts/workflow.test.mjs",
+    "generate:cairo": "node scripts/generate-cairo-vectors.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  }
+}

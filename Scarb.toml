@@ -1,0 +1,17 @@
+[package]
+name = "starknet_agent_policy_conformance"
+version = "0.1.0"
+edition = "2024_07"
+cairo-version = "=2.20.0"
+description = "Deterministic conformance vectors and a Cairo reference evaluator for bounded Starknet agent policies"
+license = "MIT"
+readme = "README.md"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+cairo_test = "=2.20.0"
+
+[cairo]
+enable-gas = false

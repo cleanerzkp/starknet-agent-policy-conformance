@@ -1,0 +1,924 @@
+{
+  "version": "0.1.0",
+  "semantics": "valid_after inclusive; valid_until exclusive; exact target-selector matching; first failure wins",
+  "defaults": {
+    "amountUnit": "0x4d"
+  },
+  "vectors": [
+    {
+      "id": "SAPC-ALLOW-001",
+      "expected": "Allow",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "60"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-ALLOW-002",
+      "expected": "Allow",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x7d2",
+          "maxAmount": "50"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "50"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x7d2",
+          "amount": "50"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-EMPTY-001",
+      "expected": "EmptyBatch",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [],
+      "calls": []
+    },
+    {
+      "id": "SAPC-DENY-WINDOW-001",
+      "expected": "InvalidPolicyWindow",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "100",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "100"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-EARLY-001",
+      "expected": "NotYetValid",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "99"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-EXPIRED-001",
+      "expected": "Expired",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "200"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-CONTEXT-001",
+      "expected": "ContextMismatch",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x2",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-CONTEXT-002",
+      "expected": "ContextMismatch",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2328",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-CONTEXT-003",
+      "expected": "ContextMismatch",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "amountUnit": "0x4e",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-BATCH-001",
+      "expected": "TooManyCalls",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-RULE-001",
+      "expected": "RuleNotMatched",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-DUPLICATE-001",
+      "expected": "DuplicateRule",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-RULE-002",
+      "expected": "RuleNotMatched",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x270f",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-ATOMIC-001",
+      "expected": "RuleNotMatched",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x7d2",
+          "maxAmount": "50"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "1"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x270f",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-PER-CALL-001",
+      "expected": "PerCallLimitExceeded",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "61"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-TOTAL-001",
+      "expected": "TotalLimitExceeded",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x7d2",
+          "maxAmount": "50"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "60"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x7d2",
+          "amount": "50"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-DENY-TOTAL-002",
+      "expected": "TotalLimitExceeded",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "340282366920938463463374607431768211455"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "340282366920938463463374607431768211455"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x7d2",
+          "maxAmount": "1"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "340282366920938463463374607431768211455"
+        },
+        {
+          "target": "0x3ea",
+          "selector": "0x7d2",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-ALLOW-LARGE-FELT-001",
+      "expected": "Allow",
+      "policy": {
+        "chainId": "0x534e5f5345504f4c4941",
+        "policyId": "0x20000000000001",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "1",
+        "maxTotalAmount": "1"
+      },
+      "context": {
+        "chainId": "0x534e5f5345504f4c4941",
+        "policyId": "0x20000000000001",
+        "now": "100"
+      },
+      "rules": [
+        {
+          "target": "0x20000000000001",
+          "selector": "0x20000000000002",
+          "maxAmount": "1"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x20000000000001",
+          "selector": "0x20000000000002",
+          "amount": "1"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-EMPTY-001",
+      "expected": "EmptyBatch",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "200",
+        "validUntil": "100",
+        "maxCalls": "0",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x2",
+        "policyId": "0x2329",
+        "now": "0"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": []
+    },
+    {
+      "id": "SAPC-PRECEDENCE-WINDOW-001",
+      "expected": "InvalidPolicyWindow",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "200",
+        "validUntil": "100",
+        "maxCalls": "0",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x2",
+        "policyId": "0x2329",
+        "now": "0"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-EARLY-001",
+      "expected": "NotYetValid",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "0",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x2",
+        "policyId": "0x2329",
+        "now": "99"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-EXPIRED-001",
+      "expected": "Expired",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "0",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x2",
+        "policyId": "0x2329",
+        "now": "200"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-CONTEXT-001",
+      "expected": "ContextMismatch",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "0",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x2",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-COUNT-001",
+      "expected": "TooManyCalls",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "1",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        },
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-DUPLICATE-001",
+      "expected": "DuplicateRule",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "10"
+        },
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-MATCH-001",
+      "expected": "RuleNotMatched",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x270f",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    },
+    {
+      "id": "SAPC-PRECEDENCE-PER-CALL-001",
+      "expected": "PerCallLimitExceeded",
+      "policy": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "validAfter": "100",
+        "validUntil": "200",
+        "maxCalls": "2",
+        "maxTotalAmount": "100"
+      },
+      "context": {
+        "chainId": "0x1",
+        "policyId": "0x2329",
+        "now": "150"
+      },
+      "rules": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "maxAmount": "60"
+        }
+      ],
+      "calls": [
+        {
+          "target": "0x3e9",
+          "selector": "0x7d1",
+          "amount": "101"
+        }
+      ]
+    }
+  ]
+}
