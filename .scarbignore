@@ -1,6 +1,7 @@
 *
 !src/
 !src/**
+!.gitattributes
 !.github/
 !.github/workflows/
 !.github/workflows/ci.yml

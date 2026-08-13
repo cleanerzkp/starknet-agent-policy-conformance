@@ -33,9 +33,10 @@ Observed results:
 - Cairo build: pass.
 - Cairo lint, including tests: pass with no diagnostics.
 - Cairo tests: 27 passed, 0 failed. The suite is generated from the JSON corpus.
-- Node tests: 47 passed, 0 failed.
+- Node tests: 48 passed, 0 failed.
 - Release checks: 9 passed, 0 failed.
-- Generated-suite drift check: the Cairo file embeds the JSON corpus SHA-256 and byte-matches an independently formatted generation.
+- Generated-suite drift check: the Cairo file embeds canonical corpus SHA-256 `5acc1f69813ba14b69b2c1502b6ba0443518eaf85aeb5ef79644236af1c560b1` and byte-matches an independently formatted generation.
+- Cross-platform digest regression: CRLF, LF, and extra trailing-newline fixtures produce the same canonical digest.
 - Portable schema checks reject noncanonical and out-of-range `felt252`, `u32`, `u64`, and `u128` values.
 - JSON parse: pass.
 - npm and Scarb package manifests: strict public allowlists; private grant draft and local build output absent.
@@ -52,5 +53,6 @@ Observed results:
 - No RPC, testnet, mainnet, signer, wallet, or funded credential was used.
 - No third-party audit occurred.
 - No maintainer accepted the scope.
-- No public repository, CI run, user, integration, partnership, grant submission, or award exists.
-- The GitHub Actions workflow has not run. Its hosted result remains unobserved until the repository is pushed.
+- The public source repository exists at `https://github.com/cleanerzkp/starknet-agent-policy-conformance`.
+- Hosted run `31716731317` failed at revision `c47671d` because the generated header used a pre-commit trailing-newline digest. This local fix has not been pushed, so no passing hosted receipt for it was observed during this evidence capture.
+- No user, integration, partnership, grant submission, or award exists.

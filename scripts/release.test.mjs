@@ -10,6 +10,7 @@ import test from "node:test";
 const execFileAsync = promisify(execFile);
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const PUBLIC_ROOT_FILES = new Set([
+  ".gitattributes",
   ".gitignore",
   ".scarbignore",
   ".tool-versions",

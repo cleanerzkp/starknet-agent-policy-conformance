@@ -112,8 +112,12 @@ export function normalizeCorpus(raw) {
 
 export async function loadCorpus(url) {
   const rawText = await readFile(url, "utf8");
-  const digest = createHash("sha256").update(rawText).digest("hex");
-  return { corpus: normalizeCorpus(JSON.parse(rawText)), digest, rawText };
+  const raw = JSON.parse(rawText);
+  // Hash the parsed JSON with one LF. The digest represents corpus content,
+  // not an editor's newline style or number of trailing line terminators.
+  const canonicalText = `${JSON.stringify(raw, null, 2)}\n`;
+  const digest = createHash("sha256").update(canonicalText).digest("hex");
+  return { corpus: normalizeCorpus(raw), digest, rawText };
 }
 
 export function evaluateVector({ policy, context, rules, calls }) {

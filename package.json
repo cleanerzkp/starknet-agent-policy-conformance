@@ -8,6 +8,7 @@
   },
   "files": [
     ".github/workflows/ci.yml",
+    ".gitattributes",
     "fixtures/",
     "scripts/",
     "src/",

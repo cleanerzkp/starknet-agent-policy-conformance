@@ -20,6 +20,7 @@ const NPM_ROOT_FILES = new Set([
 ]);
 const SCARB_ROOT_FILES = new Set([
   "VERSION",
+  "VCS.json",
   "LICENSE",
   "README.md",
   "SECURITY.md",
@@ -33,6 +34,7 @@ const SCARB_ROOT_FILES = new Set([
 function isAllowed(path, roots) {
   return (
     roots.has(path) ||
+    path === ".gitattributes" ||
     path === ".github/workflows/ci.yml" ||
     path.startsWith("fixtures/") ||
     path.startsWith("scripts/") ||
@@ -50,6 +52,7 @@ test("the npm publish set excludes private and generated-local artifacts", async
 
   assert.ok(paths.includes("src/generated_vectors.cairo"));
   assert.ok(paths.includes("scripts/corpus.mjs"));
+  assert.ok(paths.includes(".gitattributes"));
   assert.ok(paths.includes(".github/workflows/ci.yml"));
   assert.ok(paths.includes("fixtures/policy-vectors-v0.1.json"));
   assert.ok(!paths.includes("GRANT_APPLICATION_DRAFT.md"));
@@ -70,6 +73,7 @@ test("the Scarb package is restricted to the public source allowlist", async () 
     "--target-dir",
     targetDir,
     "package",
+    "--allow-dirty",
   ]);
   const { stdout } = await execFileAsync("scarb", [
     "--offline",
@@ -80,12 +84,14 @@ test("the Scarb package is restricted to the public source allowlist", async () 
     "--target-dir",
     targetDir,
     "package",
+    "--allow-dirty",
     "--list",
   ]);
   const paths = stdout.trim().split("\n");
 
   assert.ok(paths.includes("src/generated_vectors.cairo"));
   assert.ok(paths.includes("fixtures/policy-vectors-v0.1.json"));
+  assert.ok(paths.includes(".gitattributes"));
   assert.ok(paths.includes(".github/workflows/ci.yml"));
   assert.ok(!paths.includes("GRANT_APPLICATION_DRAFT.md"));
   assert.deepEqual(paths.filter((path) => !isAllowed(path, SCARB_ROOT_FILES)), []);

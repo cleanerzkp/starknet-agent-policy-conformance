@@ -22,7 +22,7 @@ Policy ambiguity is another surface. v0.1 avoids wildcards, rejects duplicate ta
 
 Arithmetic is bounded with unsigned types and a subtraction-based total check. Portable vectors encode bounded integers as canonical strings and reject out-of-range values. A batch with one bad call fails atomically.
 
-Fixture drift could create false confidence. The JSON corpus generates the Cairo suite with a pinned SHA-256 digest, and CI byte-compares the file with an independently formatted generation before both runners execute it. Future work must add real account adapters and differential tests; passing the two reference evaluators alone is not certification.
+Fixture drift could create false confidence. The JSON corpus generates the Cairo suite with a pinned SHA-256 digest of canonical parsed JSON. The digest ignores checkout line endings and trailing newline count. CI byte-compares the generated file with an independently formatted generation before both runners execute it. Future work must add real account adapters and differential tests; passing the two reference evaluators alone is not certification.
 
 Out of scope are compromised owner keys, broken Starknet consensus, malicious compiler binaries, unsafe account upgrades, and defects in an account implementation that does not invoke an adapter correctly.
 

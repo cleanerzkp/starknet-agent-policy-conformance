@@ -15,7 +15,7 @@ This proof of concept does not create a wallet, hold keys, sign transactions, co
 - Overflow-safe total-limit evaluation, including a `u128` maximum-boundary vector.
 - Stable result codes with deterministic first-failure ordering.
 
-The Cairo implementation and language-neutral JSON corpus currently cover 27 vectors. A generator emits the Cairo suite from the JSON source and embeds its SHA-256 digest. The Node checks reject schema drift and byte-compare the file with an independently formatted generation before both evaluators run the same vectors.
+The Cairo implementation and language-neutral JSON corpus currently cover 27 vectors. A generator emits the Cairo suite and embeds a SHA-256 digest of canonical parsed JSON. Canonicalization uses two-space indentation and one LF, so checkout line endings and extra trailing newlines cannot change the digest. The Node checks reject schema drift and byte-compare the file with an independently formatted generation before both evaluators run the same vectors.
 
 ## Run locally
 
@@ -63,7 +63,7 @@ The Starknet ecosystem already has agent wallets, signer boundaries, session-key
 
 ## Status
 
-Local PoC only. It is not deployed, audited, published, endorsed, or production-ready. The CI workflow is locally checked but has not run on GitHub.
+Published source PoC only. It is not deployed, audited, endorsed, or production-ready. Treat hosted CI as verified only when the workflow is green for the referenced revision.
 
 ## License
 
